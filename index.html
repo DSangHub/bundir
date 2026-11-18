@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bundlr.com — Don't buy just 1 item—save time and money with bundling @ bundlr.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+            emerald: {
+              450: '#10b981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(1.08); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Top Sponsored Ad Strip -->
+  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">Ad-Boost Active</span>
+        <span class="text-slate-200">Sponsored by <strong>Apex Bank &amp; Velocity Wireless</strong> — Add any financial or mobile service to unlock an extra <span class="text-emerald-400 font-bold">+$35 Ad-Subsidized Bonus</span>!</span>
+      </div>
+      <a href="#simulator" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2 shrink-0">Claim in Bundle Builder &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-indigo-200">
+          B
+        </div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900">bundlr<span class="text-indigo-600">.com</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#simulator" class="hover:text-indigo-600 transition">Bundle Simulator</a>
+        <a href="#how-it-works" class="hover:text-indigo-600 transition">Rule of Two</a>
+        <a href="#enterprise" class="hover:text-indigo-600 transition">Banks, Telecom &amp; Insurance</a>
+        <a href="#merchants" class="hover:text-indigo-600 transition">For Merchants</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#simulator" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-600 px-3 py-2">
+          <span>Active Bundle</span>
+          <span id="nav-badge" class="bg-indigo-100 text-indigo-700 font-bold px-2 py-0.5 rounded-full text-xs">0</span>
+        </a>
+        <a href="#simulator" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+          Start Bundling
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-sm text-xs sm:text-sm font-semibold text-indigo-700 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Cross-Site Retail + Financial &amp; Telecom Service Bundling
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.1] mb-6">
+          Don't buy just 1 item—save time and money with bundling <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">@ bundlr.com</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+          Combine clothing, tires, phones, shoes, and jewelry from different stores—or stack checking accounts, credit cards, stock brokerages, cell plans, and insurance—into <strong>one bundle of 2+ items</strong> to unlock automatic merchant discounts plus ad-funded bonuses.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <a href="#simulator" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2">
+            <span>Build Your 2+ Item Bundle</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#enterprise" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-200 shadow-sm transition">
+            Explore Service &amp; Bank Bundles
+          </a>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-600">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">👕 Clothing</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">🛞 Tires</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">📱 Phones &amp; Accessories</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">👟 Shoes</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">💎 Jewelry</span>
+          <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700">🏦 Checking + Credit Card</span>
+          <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700">📈 Stock Brokerages</span>
+          <span class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700">🛡️ Insurance ($25 Cap)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Multi-Category Bundle Discount Simulator -->
+  <section id="simulator" class="py-12 sm:py-16 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Interactive Live Calculator</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">Cross-Merchant Bundle Simulator</h2>
+          <p class="text-slate-600 mt-1">Select at least <strong>2 items or services</strong> from different sites and apps to trigger bundle discounts.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="loadPresetBundle()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+            ⚡ Load Sample 3-Store Bundle
+          </button>
+          <button onclick="clearBundle()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+            Reset Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Item & Service Catalog (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Retail & E-Commerce Section -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">1. Multi-Site Retail &amp; Gear</h3>
+                <p class="text-xs text-slate-500">0% discount on 1 item &bull; <strong>10% off</strong> at 2 items &bull; <strong>16% off</strong> at 3+ items</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">6 Partner Sites</span>
+            </div>
+
+            <div id="retail-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Enterprise & Financial Services Section -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">2. Big Business, Telecom &amp; Financial Bundles</h3>
+                <p class="text-xs text-slate-500">Single-service bonus unlocked immediately; <strong>escalates when bundled</strong> with 2+ items/services</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Insurance Capped at $25</span>
+            </div>
+
+            <div id="enterprise-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Sponsored Ad Booster Toggle -->
+          <div class="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-3xl p-6 text-white shadow-md border border-indigo-800/50">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Sponsored Ad Perks</span>
+                  <span class="text-xs text-indigo-200 font-medium">Bundlr.com Ad-Subsidized Savings</span>
+                </div>
+                <h4 class="text-base sm:text-lg font-bold">Activate Partner Ad Sponsors (+$25 Extra Bundle Discount)</h4>
+                <p class="text-xs text-slate-300">Merchants &amp; financial sponsors pay for ad placement on Bundlr.com, passing extra savings directly into your 2+ item cart.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="ad-boost-toggle" class="sr-only peer" checked onchange="recalculateBundle()">
+                <div class="w-14 h-8 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Bundle Receipt & Rule of Two Engine (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-xl overflow-hidden">
+            <!-- Header Status Banner -->
+            <div id="bundle-status-banner" class="px-6 py-4 bg-amber-50 border-b border-amber-200 transition-colors duration-300">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span id="status-icon" class="text-xl">⚠️</span>
+                  <div>
+                    <p id="status-title" class="font-extrabold text-sm text-amber-900">Select at least 2 items to unlock bundle</p>
+                    <p id="status-subtitle" class="text-xs text-amber-700">Don't buy just 1 item—add 1 more to trigger savings</p>
+                  </div>
+                </div>
+                <span id="item-count-pill" class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-950">0 / 2 min</span>
+              </div>
+            </div>
+
+            <!-- Selected Items List -->
+            <div class="p-6">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Your Universal Bundle Cart</h4>
+              
+              <div id="selected-items-list" class="space-y-2.5 min-h-[120px] max-h-[280px] overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Breakdown -->
+              <div class="mt-6 pt-5 border-t border-slate-100 space-y-2.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                  <span>Retail Subtotal (<span id="retail-count">0</span> items)</span>
+                  <span id="retail-subtotal" class="font-semibold text-slate-900">$0.00</span>
+                </div>
+
+                <div class="flex justify-between text-emerald-700">
+                  <span class="flex items-center gap-1.5">
+                    <span>Multi-Store Retail Discount</span>
+                    <span id="retail-discount-rate" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">0%</span>
+                  </span>
+                  <span id="retail-savings" class="font-bold">-$0.00</span>
+                </div>
+
+                <div class="flex justify-between text-indigo-700">
+                  <span>Enterprise &amp; Financial Service Bonuses</span>
+                  <span id="enterprise-savings" class="font-bold">-$0.00</span>
+                </div>
+
+                <div id="insurance-cap-note" class="hidden text-[11px] bg-amber-50 text-amber-800 px-3 py-1.5 rounded-lg border border-amber-200">
+                  🛡️ <strong>Insurance Cap Applied:</strong> Insurance bundle discount capped at <strong>$25.00</strong> per compliance rules.
+                </div>
+
+                <div class="flex justify-between text-amber-700">
+                  <span>Bundlr.com Sponsored Ad Discount</span>
+                  <span id="ad-savings" class="font-bold">-$0.00</span>
+                </div>
+              </div>
+
+              <!-- Total Savings Highlight Box -->
+              <div class="mt-5 p-4 rounded-2xl bg-slate-900 text-white">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs uppercase tracking-wider font-bold text-slate-400">Total Bundle Savings</span>
+                  <span id="savings-badge" class="text-xs font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Add 2+ Items</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span id="total-savings" class="text-3xl font-black text-emerald-400">$0.00</span>
+                  <div class="text-right">
+                    <span class="text-xs text-slate-400 block">Final Retail Checkout</span>
+                    <span id="final-total" class="text-lg font-extrabold text-white">$0.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Checkout Action -->
+              <button id="checkout-btn" onclick="triggerBundleCheckout()" disabled class="mt-5 w-full py-4 px-6 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-slate-200 text-slate-400 cursor-not-allowed">
+                <span>Add 2 Items to Unlock Bundle Checkout</span>
+              </button>
+
+              <p class="text-[11px] text-center text-slate-400 mt-3">
+                Single-item purchases do not qualify for multi-merchant bundle rates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How the Rule of Two Works -->
+  <section id="how-it-works" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Why Bundlr Works</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Every item in a bundle of 2+ gets discounted</h2>
+        <p class="text-slate-600 mt-3">Traditional stores only discount their own inventory. Bundlr links independent retailers, apps, and service providers so everyone wins when you bundle.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-black text-xl flex items-center justify-center mb-5">1</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Shop Across Any Site or App</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pick clothing from one site, tires from another, and phones, accessories, shoes, or jewelry from partner apps—all into one unified Bundlr cart.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center mb-5">2</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Hit the 2-Item Threshold</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Buying 1 item pays full price. As soon as your bundle reaches <strong>2 or more items</strong>, every merchant in the cart unlocks tiered bundle discounts.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 font-black text-xl flex items-center justify-center mb-5">3</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Stack Ad-Funded Extra Discounts</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Sponsored ads displayed on <strong>bundlr.com</strong> subsidize extra instant discounts on top of merchant markdowns—saving you time and money at checkout.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enterprise & Financial Services Matrix -->
+  <section id="enterprise" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Enterprise &amp; Financial Partners</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Big business bundles that scale with every service you add</h2>
+        <p class="text-slate-600 mt-3">Major providers offer an introductory discount with a single item or service purchased—and automatically increase your discount when bundled with 2+ items or services.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Banks -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4">🏦</div>
+            <h3 class="text-lg font-extrabold text-slate-900">Banks &amp; Credit Cards</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Checking Account + Credit Card Bundle</p>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>$50 bonus</strong> for opening 1 account</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>$150 bundle bonus</strong> when opening Checking + Credit Card together</span></li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-blue-600">
+            Stacks with retail cart discounts
+          </div>
+        </div>
+
+        <!-- Stock Brokerages -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">📈</div>
+            <h3 class="text-lg font-extrabold text-slate-900">Stock Brokerages</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Multi-Service Investment Bundles</p>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>$40 credit</strong> on individual brokerage funding</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>$110 bundle boost</strong> when paired with IRA or Automated Advisory</span></li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-emerald-600">
+            Escalating multi-account rewards
+          </div>
+        </div>
+
+        <!-- Cell Phone Companies -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center text-2xl mb-4">📶</div>
+            <h3 class="text-lg font-extrabold text-slate-900">Cell Phone Companies</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Wireless Plans + Devices &amp; Accessories</p>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>$30 off</strong> single unlimited line activation</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span> <span><strong>$85 bundle discount</strong> when paired with a phone, watch, or home internet</span></li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-violet-600">
+            Instant carrier activation rebate
+          </div>
+        </div>
+
+        <!-- Insurance Companies -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-amber-200 shadow-sm flex flex-col justify-between relative">
+          <span class="absolute top-4 right-4 text-[10px] font-black uppercase bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Capped at $25</span>
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">🛡️</div>
+            <h3 class="text-lg font-extrabold text-slate-900">Insurance Companies</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Auto, Renters &amp; Device Coverage</p>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">✓</span> <span><strong>$15 discount</strong> on a single policy quote/bind</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">✓</span> <span><strong>$25 maximum cap</strong> when bundled with tires, vehicles, or 2+ items</span></li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-amber-100 text-xs font-bold text-amber-800">
+            Strict $25 regulatory cap enforced
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Merchant & Advertiser CTA Banner -->
+  <section id="merchants" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 p-8 sm:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-4">For Member Merchants &amp; Advertisers</span>
+          <h2 class="text-3xl sm:text-4xl font-black leading-tight mb-4">Turn single-item browsers into high-converting bundle buyers.</h2>
+          <p class="text-indigo-100 text-base leading-relaxed">
+            Member websites and apps benefit from higher average order values and shared customer acquisition costs. Offer a bundle-only discount or sponsor ad placements on <strong>bundlr.com</strong> to capture shoppers actively building multi-item carts.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full sm:w-auto">
+          <button onclick="openMerchantModal()" class="px-7 py-4 rounded-2xl bg-white text-indigo-900 font-extrabold text-sm hover:bg-indigo-50 transition shadow-lg text-center">
+            Apply as a Member Merchant
+          </button>
+          <button onclick="openMerchantModal()" class="px-7 py-4 rounded-2xl bg-indigo-500/30 border border-indigo-300/40 text-white font-bold text-sm hover:bg-indigo-500/40 transition text-center">
+            Sponsor Bundle Ad Discounts
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-black text-base">B</div>
+        <span class="font-extrabold text-lg text-white">bundlr.com</span>
+      </div>
+      <p class="text-xs sm:text-sm text-center text-slate-400 font-medium">
+        "Don't buy just 1 item—save time and money with bundling @ bundlr.com"
+      </p>
+      <div class="text-xs text-slate-500">
+        &copy; 2026 Bundlr.com. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Checkout / Merchant Modal -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const catalog = [
+      // Retail items (price > 0, discounted by tier when total items >= 2)
+      {
+        id: 'tires',
+        type: 'retail',
+        category: 'Tires',
+        merchant: 'TireRack Direct',
+        name: 'All-Season Performance Tires (Set of 4)',
+        price: 640,
+        icon: '🛞',
+        badge: 'Auto'
+      },
+      {
+        id: 'phone',
+        type: 'retail',
+        category: 'Phones',
+        merchant: 'OmniMobile Store',
+        name: 'Unlocked 5G Pro Smartphone (256GB)',
+        price: 799,
+        icon: '📱',
+        badge: 'Tech'
+      },
+      {
+        id: 'clothing',
+        type: 'retail',
+        category: 'Clothing',
+        merchant: 'ThreadHaus Apparel',
+        name: 'Merino Wool Overshirt & Selvedge Denim',
+        price: 185,
+        icon: '👕',
+        badge: 'Apparel'
+      },
+      {
+        id: 'shoes',
+        type: 'retail',
+        category: 'Shoes',
+        merchant: 'StrideLab Footwear',
+        name: 'Carbon-Plate Daily Running Shoes',
+        price: 160,
+        icon: '👟',
+        badge: 'Footwear'
+      },
+      {
+        id: 'jewelry',
+        type: 'retail',
+        category: 'Jewelry',
+        merchant: 'Aurelia Fine Jewelers',
+        name: '14k Solid Gold Minimalist Chain',
+        price: 320,
+        icon: '💎',
+        badge: 'Jewelry'
+      },
+      {
+        id: 'accessories',
+        type: 'retail',
+        category: 'Accessories',
+        merchant: 'VoltGear Supply',
+        name: 'MagSafe Power Bank & Earbuds Pack',
+        price: 110,
+        icon: '🎧',
+        badge: 'Accessories'
+      },
+
+      // Enterprise & Financial Services (singleBonus vs multiBonus; insurance capped at $25)
+      {
+        id: 'bank_bundle',
+        type: 'enterprise',
+        category: 'Banking',
+        merchant: 'Apex National Bank',
+        name: 'Checking Account + Cashback Credit Card',
+        singleBonus: 50,
+        multiBonus: 150,
+        icon: '🏦',
+        note: '$50 solo / $150 bundled'
+      },
+      {
+        id: 'brokerage',
+        type: 'enterprise',
+        category: 'Stock Brokerage',
+        merchant: 'Vanguardia Markets',
+        name: 'Active Brokerage + Automated IRA Service',
+        singleBonus: 40,
+        multiBonus: 110,
+        icon: '📈',
+        note: '$40 solo / $110 bundled'
+      },
+      {
+        id: 'cell_plan',
+        type: 'enterprise',
+        category: 'Cell Carrier',
+        merchant: 'Velocity Wireless',
+        name: 'Unlimited 5G Multi-Line Cell Plan',
+        singleBonus: 30,
+        multiBonus: 85,
+        icon: '📶',
+        note: '$30 solo / $85 bundled'
+      },
+      {
+        id: 'insurance',
+        type: 'enterprise',
+        category: 'Insurance',
+        merchant: 'ShieldGuard Mutual',
+        name: 'Auto & Personal Property Policy',
+        singleBonus: 15,
+        multiBonus: 25,
+        isInsurance: true,
+        icon: '🛡️',
+        note: 'Capped at $25 max'
+      }
+    ];
+
+    let selectedIds = new Set();
+
+    function renderCatalog() {
+      const retailGrid = document.getElementById('retail-grid');
+      const enterpriseGrid = document.getElementById('enterprise-grid');
+
+      retailGrid.innerHTML = catalog
+        .filter(item => item.type === 'retail')
+        .map(item => {
+          const isSelected = selectedIds.has(item.id);
+          return `
+            <div onclick="toggleItem('${item.id}')" class="cursor-pointer rounded-2xl p-4 border-2 transition-all select-none flex flex-col justify-between ${
+              isSelected
+                ? 'border-indigo-600 bg-indigo-50/60 shadow-sm'
+                : 'border-slate-200 hover:border-indigo-300 bg-white'
+            }">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">${item.icon}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                    isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
+                  }">${item.merchant}</span>
+                </div>
+                <p class="font-bold text-sm text-slate-900 leading-snug">${item.name}</p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <span class="font-extrabold text-slate-900">$${item.price.toFixed(2)}</span>
+                <span class="text-xs font-bold ${isSelected ? 'text-indigo-700' : 'text-slate-500'}">
+                  ${isSelected ? '✓ In Bundle' : '+ Add to Bundle'}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      enterpriseGrid.innerHTML = catalog
+        .filter(item => item.type === 'enterprise')
+        .map(item => {
+          const isSelected = selectedIds.has(item.id);
+          return `
+            <div onclick="toggleItem('${item.id}')" class="cursor-pointer rounded-2xl p-4 border-2 transition-all select-none flex flex-col justify-between ${
+              isSelected
+                ? 'border-emerald-600 bg-emerald-50/50 shadow-sm'
+                : 'border-slate-200 hover:border-emerald-300 bg-white'
+            }">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">${item.icon}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                    item.isInsurance
+                      ? 'bg-amber-100 text-amber-900'
+                      : isSelected
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-100 text-slate-600'
+                  }">${item.merchant}</span>
+                </div>
+                <p class="font-bold text-sm text-slate-900 leading-snug">${item.name}</p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-extrabold text-emerald-700">${item.note}</span>
+                <span class="text-xs font-bold ${isSelected ? 'text-emerald-700' : 'text-slate-500'}">
+                  ${isSelected ? '✓ Bundled' : '+ Add Service'}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    function toggleItem(id) {
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
+      renderCatalog();
+      recalculateBundle();
+    }
+
+    function loadPresetBundle() {
+      selectedIds = new Set(['tires', 'shoes', 'bank_bundle']);
+      document.getElementById('ad-boost-toggle').checked = true;
+      renderCatalog();
+      recalculateBundle();
+    }
+
+    function clearBundle() {
+      selectedIds.clear();
+      renderCatalog();
+      recalculateBundle();
+    }
+
+    function recalculateBundle() {
+      const selectedItems = catalog.filter(item => selectedIds.has(item.id));
+      const totalCount = selectedItems.length;
+      const isBundleUnlocked = totalCount >= 2;
+      const adBoostEnabled = document.getElementById('ad-boost-toggle').checked;
+
+      // Update Nav Badge
+      document.getElementById('nav-badge').textContent = totalCount;
+
+      // Status Banner
+      const banner = document.getElementById('bundle-status-banner');
+      const statusIcon = document.getElementById('status-icon');
+      const statusTitle = document.getElementById('status-title');
+      const statusSubtitle = document.getElementById('status-subtitle');
+      const countPill = document.getElementById('item-count-pill');
+
+      if (totalCount === 0) {
+        banner.className = 'px-6 py-4 bg-amber-50 border-b border-amber-200 transition-colors duration-300';
+        statusIcon.textContent = '⚠️';
+        statusTitle.className = 'font-extrabold text-sm text-amber-900';
+        statusTitle.textContent = 'Select at least 2 items to unlock bundle';
+        statusSubtitle.className = 'text-xs text-amber-700';
+        statusSubtitle.textContent = "Don't buy just 1 item—add 2+ items from different sites";
+        countPill.className = 'text-xs font-black px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-950';
+        countPill.textContent = '0 / 2 min';
+      } else if (totalCount === 1) {
+        banner.className = 'px-6 py-4 bg-amber-100/80 border-b border-amber-300 transition-colors duration-300';
+        statusIcon.textContent = '🔒';
+        statusTitle.className = 'font-extrabold text-sm text-amber-950';
+        statusTitle.textContent = '1 item selected — Add 1 more to unlock bundle savings!';
+        statusSubtitle.className = 'text-xs text-amber-800';
+        statusSubtitle.textContent = 'Single-item retail orders pay full price. Add a 2nd item now.';
+        countPill.className = 'text-xs font-black px-2.5 py-1 rounded-full bg-amber-300 text-amber-950';
+        countPill.textContent = '1 / 2 min';
+      } else {
+        banner.className = 'px-6 py-4 bg-emerald-600 text-white border-b border-emerald-700 transition-colors duration-300';
+        statusIcon.textContent = '🎉';
+        statusTitle.className = 'font-extrabold text-sm text-white';
+        statusTitle.textContent = `Bundle Unlocked! (${totalCount} items across multiple sites)`;
+        statusSubtitle.className = 'text-xs text-emerald-100';
+        statusSubtitle.textContent = 'Every item & service in your bundle now receives maximum discounts.';
+        countPill.className = 'text-xs font-black px-2.5 py-1 rounded-full bg-white text-emerald-800';
+        countPill.textContent = `${totalCount} Bundled`;
+      }
+
+      // Render Selected List
+      const listEl = document.getElementById('selected-items-list');
+      if (totalCount === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-slate-200 text-slate-400 text-xs">
+            Your Bundlr cart is empty.<br/>Click any 2+ products or services on the left to simulate savings.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = selectedItems.map(item => {
+          let tag = '';
+          if (item.type === 'retail') {
+            tag = isBundleUnlocked
+              ? `<span class="text-emerald-700 font-bold text-xs">Bundle Discount Applied</span>`
+              : `<span class="text-amber-700 font-semibold text-xs">Full Price ($${item.price}) until 2nd item</span>`;
+          } else {
+            const activeBonus = isBundleUnlocked ? item.multiBonus : item.singleBonus;
+            const cappedBonus = item.isInsurance ? Math.min(activeBonus, 25) : activeBonus;
+            tag = `<span class="text-indigo-700 font-bold text-xs">-$${cappedBonus} ${isBundleUnlocked ? 'Multi-Bundle Bonus' : 'Single-Service Bonus'}</span>`;
+          }
+
+          return `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">${item.icon}</span>
+                <div class="truncate">
+                  <p class="text-xs font-bold text-slate-900 truncate">${item.name}</p>
+                  <p class="text-[11px] text-slate-500">${item.merchant} &bull; ${tag}</p>
+                </div>
+              </div>
+              <button onclick="toggleItem('${item.id}')" class="ml-2 text-slate-400 hover:text-rose-600 font-bold text-sm px-1.5" title="Remove">&times;</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Math Calculations
+      const retailItems = selectedItems.filter(i => i.type === 'retail');
+      const enterpriseItems = selectedItems.filter(i => i.type === 'enterprise');
+
+      const retailSubtotal = retailItems.reduce((sum, i) => sum + i.price, 0);
+
+      // Retail Discount Rate: 0% for 1 total item, 10% for 2 total items, 16% for 3+ total items
+      let retailDiscountRate = 0;
+      if (totalCount === 2) retailDiscountRate = 0.10;
+      else if (totalCount >= 3) retailDiscountRate = 0.16;
+
+      const retailSavings = retailSubtotal * retailDiscountRate;
+
+      // Enterprise Savings: Single service gets singleBonus; 2+ total items escalates to multiBonus (Insurance strictly capped at $25)
+      let hasInsurance = false;
+      const enterpriseSavings = enterpriseItems.reduce((sum, item) => {
+        let bonus = isBundleUnlocked ? item.multiBonus : item.singleBonus;
+        if (item.isInsurance) {
+          hasInsurance = true;
+          bonus = Math.min(bonus, 25);
+        }
+        return sum + bonus;
+      }, 0);
+
+      // Ad-Subsidized Extra Discount ($25 when 2+ items bundled and Ad Boost enabled)
+      const adSavings = (isBundleUnlocked && adBoostEnabled) ? 25 : 0;
+
+      const totalSavings = retailSavings + enterpriseSavings + adSavings;
+      const finalRetailPayable = Math.max(0, retailSubtotal - retailSavings - adSavings);
+
+      // Update UI numbers
+      document.getElementById('retail-count').textContent = retailItems.length;
+      document.getElementById('retail-subtotal').textContent = `$${retailSubtotal.toFixed(2)}`;
+      document.getElementById('retail-discount-rate').textContent = `${Math.round(retailDiscountRate * 100)}%`;
+      document.getElementById('retail-savings').textContent = `-$${retailSavings.toFixed(2)}`;
+      document.getElementById('enterprise-savings').textContent = `-$${enterpriseSavings.toFixed(2)}`;
+      document.getElementById('ad-savings').textContent = `-$${adSavings.toFixed(2)}`;
+      document.getElementById('total-savings').textContent = `$${totalSavings.toFixed(2)}`;
+      document.getElementById('final-total').textContent = `$${finalRetailPayable.toFixed(2)}`;
+
+      const insuranceNote = document.getElementById('insurance-cap-note');
+      if (hasInsurance) {
+        insuranceNote.classList.remove('hidden');
+      } else {
+        insuranceNote.classList.add('hidden');
+      }
+
+      const savingsBadge = document.getElementById('savings-badge');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (isBundleUnlocked) {
+        savingsBadge.textContent = `${totalCount}-Item Bundle Active`;
+        savingsBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded bg-emerald-500 text-slate-950';
+        checkoutBtn.disabled = false;
+        checkoutBtn.className = 'mt-5 w-full py-4 px-6 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 cursor-pointer';
+        checkoutBtn.innerHTML = `<span>Lock In Bundle &amp; Save $${totalSavings.toFixed(2)}</span> <span>&rarr;</span>`;
+      } else {
+        savingsBadge.textContent = totalCount === 1 ? 'Need 1 More Item' : 'Add 2+ Items';
+        savingsBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300';
+        checkoutBtn.disabled = true;
+        checkoutBtn.className = 'mt-5 w-full py-4 px-6 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-slate-200 text-slate-400 cursor-not-allowed';
+        checkoutBtn.innerHTML = `<span>Add ${2 - totalCount} More Item${2 - totalCount === 1 ? '' : 's'} to Bundle</span>`;
+      }
+    }
+
+    function triggerBundleCheckout() {
+      const selectedItems = catalog.filter(item => selectedIds.has(item.id));
+      const totalSavings = document.getElementById('total-savings').textContent;
+      const modalContent = document.getElementById('modal-content');
+
+      modalContent.innerHTML = `
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">🎉</div>
+          <h3 class="text-2xl font-black text-slate-900">Your Bundlr Pass is Ready!</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            You combined <strong>${selectedItems.length} items/services</strong> across ${selectedItems.length} partner merchants and unlocked <strong class="text-emerald-600">${totalSavings}</strong> in combined bundle &amp; ad-subsidized discounts.
+          </p>
+          <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2">
+            <p class="text-xs font-extrabold uppercase text-slate-400">Included Partner Checkouts</p>
+            ${selectedItems.map(i => `
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-800">
+                <span>${i.icon} ${i.merchant} — ${i.category}</span>
+                <span class="text-emerald-600 font-bold">Bundle Verified ✓</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-6">
+            <input type="email" placeholder="Enter your email to send bundle links & codes" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm mb-3 focus:outline-none focus:border-indigo-600" />
+            <button onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+              Send Universal Bundle Links
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function openMerchantModal() {
+      const modalContent = document.getElementById('modal-content');
+      modalContent.innerHTML = `
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Partner &amp; Ad Network</span>
+          <h3 class="text-2xl font-black text-slate-900 mt-1">Join Bundlr.com</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Connect your store, app, bank, brokerage, carrier, or insurance brand to Bundlr's cross-merchant cart—or sponsor ad placements to fund consumer bundle discounts.
+          </p>
+          <form onsubmit="event.preventDefault(); closeModal();" class="mt-5 space-y-3">
+            <input type="text" required placeholder="Company / Website Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600" />
+            <input type="email" required placeholder="Work Email" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600" />
+            <select class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600 bg-white">
+              <option>Retail Merchant (Clothing, Tires, Phones, Shoes, Jewelry)</option>
+              <option>Bank / Credit Card Issuer</option>
+              <option>Stock Brokerage / Wealth App</option>
+              <option>Cell Phone Carrier / Telecom</option>
+              <option>Insurance Provider ($25 Cap Program)</option>
+              <option>Sponsored Ad Placement Partner</option>
+            </select>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+              Request Partner Onboarding
+            </button>
+          </form>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    // Initialize
+    renderCatalog();
+    recalculateBundle();
+  </script>
+</body>
+</html>
