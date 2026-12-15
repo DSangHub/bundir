@@ -138,7 +138,7 @@ app.post('/api/bundles/items', async (req, res) => {
       .single();
 
     if (mErr || !merchant) {
-      return res.status(404).json({ error: 'Merchant is not an active Bundlr partner.' });
+      return res.status(404).json({ error: 'Merchant is not an active Bundir partner.' });
     }
 
     // Create bundle if none exists yet
@@ -369,4 +369,4 @@ app.get('/api/webhooks/affiliate-postback', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Bundlr Retail Integration API running on port ${PORT}`));
+app.listen(PORT, () => console.log(`Bundir Retail Integration API running on port ${PORT}`));
