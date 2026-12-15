@@ -54,10 +54,10 @@
   <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">Ad-Boost Active</span>
-        <span class="text-slate-200">Sponsored by <strong>Apex Bank &amp; Velocity Wireless</strong> — Add any financial or mobile service to unlock an extra <span class="text-emerald-400 font-bold">+$35 Ad-Subsidized Bonus</span>!</span>
+        <span class="bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">Demo Ad Boost</span>
+        <span class="text-slate-200">Illustrative sponsor bonus — no active sponsor offer or guaranteed savings.</span>
       </div>
-      <a href="#simulator" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2 shrink-0">Claim in Bundle Builder &rarr;</a>
+      <a href="#simulator" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2 shrink-0">Preview example bonus &rarr;</a>
     </div>
   </div>
 
@@ -71,7 +71,7 @@
         <span class="font-extrabold text-xl tracking-tight text-slate-900">bundir<span class="text-indigo-600">.com</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"><a href="#shop" class="font-bold text-indigo-700 hover:text-indigo-900">Shop stores</a>
         <a href="#simulator" class="hover:text-indigo-600 transition">Bundle Simulator</a>
         <a href="#how-it-works" class="hover:text-indigo-600 transition">Rule of Two</a>
         <a href="#enterprise" class="hover:text-indigo-600 transition">Banks, Telecom &amp; Insurance</a>
@@ -83,8 +83,8 @@
           <span>Active Bundle</span>
           <span id="nav-badge" class="bg-indigo-100 text-indigo-700 font-bold px-2 py-0.5 rounded-full text-xs">0</span>
         </a>
-        <a href="#simulator" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
-          Start Bundling
+        <a href="#shop" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+          Shop Stores
         </a>
       </div>
     </div>
@@ -104,16 +104,16 @@
         </h1>
 
         <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
-          Combine clothing, tires, phones, shoes, and jewelry from different stores—or stack checking accounts, credit cards, stock brokerages, cell plans, and insurance—into <strong>one bundle of 2+ items</strong> to unlock automatic merchant discounts plus ad-funded bonuses.
+          Combine clothing, tires, phones, shoes, and jewelry from different stores—or stack checking accounts, credit cards, stock brokerages, cell plans, and insurance—into <strong>one bundle of 2+ items</strong> to explore potential discounts and ad-funded bonuses in our illustrative calculator.
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-          <a href="#simulator" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2">
-            <span>Build Your 2+ Item Bundle</span>
+          <a href="#shop" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2">
+            <span>Shop Multiple Stores</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </a>
-          <a href="#enterprise" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-200 shadow-sm transition">
-            Explore Service &amp; Bank Bundles
+          <a href="#simulator" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border border-slate-200 shadow-sm transition">
+            Try the Bundle Simulator
           </a>
         </div>
 
@@ -132,12 +132,36 @@
     </div>
   </section>
 
+  
+  <section id="shop" class="py-12 sm:py-16 bg-slate-50 border-y border-slate-200 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900">Shop multiple stores</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">Build a shopping list across retailers and complete each purchase directly on its website. Confirm prices, shipping and eligibility at the store.</p>
+          <p class="text-sm text-slate-500 mt-2">Bundir may earn from clearly marked paid links or sponsored referrals. No bundle discount is guaranteed.</p>
+        </div>
+        <button id="shop-retry" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-sm">Refresh stores</button>
+      </div>
+      <p id="shop-status" role="status" class="text-sm text-slate-600 mb-4">Loading live retailer catalog…</p>
+      <div id="live-offers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <h3 class="text-lg font-black text-slate-900">My shopping list (<span id="live-list-count">0</span>)</h3>
+          <button id="clear-live-list" type="button" class="text-sm font-semibold text-slate-600 hover:text-indigo-700">Clear list</button>
+        </div>
+        <ul id="live-shopping-list" class="mt-3 space-y-1"><li class="text-sm text-slate-500">Add stores to start your list.</li></ul>
+        <p class="text-xs text-slate-500 mt-4">Your list is saved on this browser. Bundir does not process retailer payments.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Multi-Category Bundle Discount Simulator -->
   <section id="simulator" class="py-12 sm:py-16 scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Interactive Live Calculator</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Illustrative calculator — not a live offer</span>
           <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">Cross-Merchant Bundle Simulator</h2>
           <p class="text-slate-600 mt-1">Select at least <strong>2 items or services</strong> from different sites and apps to trigger bundle discounts.</p>
         </div>
@@ -162,7 +186,7 @@
                 <h3 class="text-lg font-extrabold text-slate-900">1. Multi-Site Retail &amp; Gear</h3>
                 <p class="text-xs text-slate-500">0% discount on 1 item &bull; <strong>10% off</strong> at 2 items &bull; <strong>16% off</strong> at 3+ items</p>
               </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">6 Partner Sites</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">6 example stores</span>
             </div>
 
             <div id="retail-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -193,8 +217,8 @@
                   <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Sponsored Ad Perks</span>
                   <span class="text-xs text-indigo-200 font-medium">Bundir.com Ad-Subsidized Savings</span>
                 </div>
-                <h4 class="text-base sm:text-lg font-bold">Activate Partner Ad Sponsors (+$25 Extra Bundle Discount)</h4>
-                <p class="text-xs text-slate-300">Merchants &amp; financial sponsors pay for ad placement on Bundir.com, passing extra savings directly into your 2+ item cart.</p>
+                <h4 class="text-base sm:text-lg font-bold">Simulate a sponsor bonus (+$25)</h4>
+                <p class="text-xs text-slate-300">This example models an ad-funded bonus; no sponsor has agreed to fund it.</p>
               </div>
               <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input type="checkbox" id="ad-boost-toggle" class="sr-only peer" checked onchange="recalculateBundle()">
@@ -250,7 +274,7 @@
                 </div>
 
                 <div id="insurance-cap-note" class="hidden text-[11px] bg-amber-50 text-amber-800 px-3 py-1.5 rounded-lg border border-amber-200">
-                  🛡️ <strong>Insurance Cap Applied:</strong> Insurance bundle discount capped at <strong>$25.00</strong> per compliance rules.
+                  🛡️ <strong>Insurance Cap Applied:</strong> Insurance bundle discount capped at <strong>$25.00</strong> in this example only.
                 </div>
 
                 <div class="flex justify-between text-amber-700">
@@ -294,7 +318,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Why Bundir Works</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Every item in a bundle of 2+ gets discounted</h2>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">How a bundle of 2+ could qualify for discounts</h2>
         <p class="text-slate-600 mt-3">Traditional stores only discount their own inventory. Bundir links independent retailers, apps, and service providers so everyone wins when you bundle.</p>
       </div>
 
@@ -311,7 +335,7 @@
           <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center mb-5">2</div>
           <h3 class="text-xl font-extrabold text-slate-900 mb-2">Hit the 2-Item Threshold</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Buying 1 item pays full price. As soon as your bundle reaches <strong>2 or more items</strong>, every merchant in the cart unlocks tiered bundle discounts.
+            Under a participating merchant agreement, eligible multi-store purchases could unlock agreed discounts. The simulator illustrates the potential.
           </p>
         </div>
 
@@ -319,7 +343,7 @@
           <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 font-black text-xl flex items-center justify-center mb-5">3</div>
           <h3 class="text-xl font-extrabold text-slate-900 mb-2">Stack Ad-Funded Extra Discounts</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Sponsored ads displayed on <strong>bundir.com</strong> subsidize extra instant discounts on top of merchant markdowns—saving you time and money at checkout.
+            The simulator illustrates how a negotiated sponsor offer could supplement merchant discounts; actual offers require approval.
           </p>
         </div>
       </div>
@@ -332,7 +356,7 @@
       <div class="max-w-3xl mb-12">
         <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Enterprise &amp; Financial Partners</span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Big business bundles that scale with every service you add</h2>
-        <p class="text-slate-600 mt-3">Major providers offer an introductory discount with a single item or service purchased—and automatically increase your discount when bundled with 2+ items or services.</p>
+        <p class="text-slate-600 mt-3">The following are illustrative examples of potential multi-service offers, not confirmed providers or available discounts.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -397,7 +421,7 @@
             </ul>
           </div>
           <div class="mt-6 pt-4 border-t border-amber-100 text-xs font-bold text-amber-800">
-            Strict $25 regulatory cap enforced
+            Illustrative simulator cap
           </div>
         </div>
       </div>
@@ -424,6 +448,23 @@
           </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  
+  <section id="partner-request" class="py-12 bg-slate-50 border-t border-slate-200 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-black text-slate-900">Partner with Bundir</h2>
+      <p class="text-slate-600 mt-2">Request an affiliate, pay-per-click, retailer API or advertising partnership. Rates and budgets must be agreed before paid activity is activated.</p>
+      <form id="partner-form" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 mt-6 space-y-4">
+        <div><label class="block text-sm font-semibold mb-1" for="partner-company">Company name</label><input id="partner-company" name="company" required minlength="2" maxlength="100" class="w-full rounded-xl border border-slate-300 px-4 py-3" autocomplete="organization"></div>
+        <div><label class="block text-sm font-semibold mb-1" for="partner-email">Work email</label><input id="partner-email" name="email" type="email" required maxlength="254" class="w-full rounded-xl border border-slate-300 px-4 py-3" autocomplete="email"></div>
+        <div><label class="block text-sm font-semibold mb-1" for="partner-website">Website (https://)</label><input id="partner-website" name="website" type="url" required maxlength="2048" placeholder="https://example.com" class="w-full rounded-xl border border-slate-300 px-4 py-3" autocomplete="url"></div>
+        <div><label class="block text-sm font-semibold mb-1" for="partner-interest">Partnership type</label><select id="partner-interest" name="interest" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white"><option value="affiliate">Affiliate / sales commission</option><option value="cpc">Pay per click</option><option value="retailer">Direct retailer / API</option><option value="sponsor">Sponsored advertising</option></select></div>
+        <p class="text-xs text-slate-500">Business contact details are stored for partnership review. Submitting does not activate a contract or charge your business.</p>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-xl py-3 font-bold">Request partnership</button>
+        <p id="partner-status" role="status" class="text-sm text-slate-700" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -791,7 +832,7 @@
         savingsBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded bg-emerald-500 text-slate-950';
         checkoutBtn.disabled = false;
         checkoutBtn.className = 'mt-5 w-full py-4 px-6 rounded-2xl font-extrabold text-base transition flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 cursor-pointer';
-        checkoutBtn.innerHTML = `<span>Lock In Bundle &amp; Save $${totalSavings.toFixed(2)}</span> <span>&rarr;</span>`;
+        checkoutBtn.innerHTML = `<span>Preview simulated savings $${totalSavings.toFixed(2)}</span> <span>&rarr;</span>`;
       } else {
         savingsBadge.textContent = totalCount === 1 ? 'Need 1 More Item' : 'Add 2+ Items';
         savingsBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300';
@@ -802,64 +843,15 @@
     }
 
     function triggerBundleCheckout() {
-      const selectedItems = catalog.filter(item => selectedIds.has(item.id));
-      const totalSavings = document.getElementById('total-savings').textContent;
-      const modalContent = document.getElementById('modal-content');
-
-      modalContent.innerHTML = `
-        <div class="text-center">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">🎉</div>
-          <h3 class="text-2xl font-black text-slate-900">Your Bundir Pass is Ready!</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            You combined <strong>${selectedItems.length} items/services</strong> across ${selectedItems.length} partner merchants and unlocked <strong class="text-emerald-600">${totalSavings}</strong> in combined bundle &amp; ad-subsidized discounts.
-          </p>
-          <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2">
-            <p class="text-xs font-extrabold uppercase text-slate-400">Included Partner Checkouts</p>
-            ${selectedItems.map(i => `
-              <div class="flex items-center justify-between text-xs font-semibold text-slate-800">
-                <span>${i.icon} ${i.merchant} — ${i.category}</span>
-                <span class="text-emerald-600 font-bold">Bundle Verified ✓</span>
-              </div>
-            `).join('')}
-          </div>
-          <div class="mt-6">
-            <input type="email" placeholder="Enter your email to send bundle links & codes" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm mb-3 focus:outline-none focus:border-indigo-600" />
-            <button onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
-              Send Universal Bundle Links
-            </button>
-          </div>
-        </div>
-      `;
+      const amount=document.getElementById('total-savings').textContent;
+      const modalContent=document.getElementById('modal-content');
+      modalContent.innerHTML = '<div class="text-center"><h3 class="text-2xl font-black text-slate-900">Simulated savings</h3><p class="mt-3 text-2xl font-bold text-indigo-700"></p><p class="mt-3 text-sm text-slate-600">This is an illustration, not an available discount, purchase confirmation or checkout. Shop actual retailer links through Bundir.</p><a href="#shop" onclick="closeModal()" class="mt-5 block py-3 rounded-xl bg-indigo-600 text-white font-bold">Explore live stores</a></div>';
+      modalContent.querySelector('p').textContent=amount;
       document.getElementById('modal-backdrop').classList.remove('hidden');
     }
-
     function openMerchantModal() {
-      const modalContent = document.getElementById('modal-content');
-      modalContent.innerHTML = `
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Partner &amp; Ad Network</span>
-          <h3 class="text-2xl font-black text-slate-900 mt-1">Join Bundir.com</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            Connect your store, app, bank, brokerage, carrier, or insurance brand to Bundir's cross-merchant cart—or sponsor ad placements to fund consumer bundle discounts.
-          </p>
-          <form onsubmit="event.preventDefault(); closeModal();" class="mt-5 space-y-3">
-            <input type="text" required placeholder="Company / Website Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600" />
-            <input type="email" required placeholder="Work Email" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600" />
-            <select class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600 bg-white">
-              <option>Retail Merchant (Clothing, Tires, Phones, Shoes, Jewelry)</option>
-              <option>Bank / Credit Card Issuer</option>
-              <option>Stock Brokerage / Wealth App</option>
-              <option>Cell Phone Carrier / Telecom</option>
-              <option>Insurance Provider ($25 Cap Program)</option>
-              <option>Sponsored Ad Placement Partner</option>
-            </select>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
-              Request Partner Onboarding
-            </button>
-          </form>
-        </div>
-      `;
-      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById('partner-request').scrollIntoView({behavior:'smooth'});
+      document.getElementById('partner-company').focus({preventScroll:true});
     }
 
     function closeModal() {
@@ -870,5 +862,6 @@
     renderCatalog();
     recalculateBundle();
   </script>
+  <script src="/shop.js" defer></script>
 </body>
 </html>
