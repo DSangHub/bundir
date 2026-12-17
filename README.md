@@ -18,10 +18,9 @@ merchant's website; Bundir does not take payment, submit orders, or represent a 
 
 ## Private administration
 Use the Supabase project Table Editor/SQL Editor (not a public dashboard):
-- `bundir_merchants`: four initial retailers are direct links, agreement_approved=false,
-  zero CPC rates/caps. Add merchants or edit their revenue model only after written approval.
+- `bundir_merchants`: Amazon uses the user-provided tracking ID `bundir-20` once activated for affiliate links; the other initial retailers are direct links. CPC rates/caps remain zero unless separately agreed. The Amazon account may still be subject to Associates review.
 - `bundir_offers`: set actual product URLs, categories and optional prices with checked timestamp.
-  Add the exact approved affiliate URL to affiliate_url and the approved hostname to the merchant's
+  Add the exact permitted, tracked affiliate URL to affiliate_url and the approved hostname to the merchant's
   authorized_hosts array. Set revenue_model='affiliate' and agreement_approved=true only when
   the terms permit this use. Never invent affiliate tags, incentives or discounts. Existing direct
   destinations require authorized HTTPS hostnames; invalid ones are omitted from the catalog.
@@ -43,3 +42,6 @@ the gateway requires JWT verification. Public click tracking is inherently spoof
 are candidates only, not billable events. Raw IP addresses are not persisted by app tables; daily
 hashes are generated server-side. Review retention and disclosure policies before scaling.
 For schema history see `supabase/migrations/20261215210045_bundir_retail_referrals.sql`.
+
+## Amazon Associates
+Bundir’s U.S. tracking ID is `bundir-20`. The marketplace link is `https://www.amazon.com/?tag=bundir-20` and goes directly to Amazon, with a separate anonymous Bundir click event. Enable affiliate catalog routing only once the tag is ready and the live site displays its required Associate disclosure. Amazon clicks are not CPC charges or sales; reconcile commissions using the Associates reports. No simulated discounts, points, cashback or other incentives apply to Amazon links or purchases. Do not use Amazon product images/prices or API data without the applicable permissions.

@@ -21,10 +21,11 @@
   }
   function persist(){try{localStorage.setItem("bundir-shop-list",JSON.stringify([...saved]));}catch{}}
   function storeLink(o,cls){
-    const a=el("a",cls,"Shop "+o.merchant+" ↗"),url=new URL(o.destination);
+    const paid=o.compensation==="affiliate", label="Shop "+o.merchant+(paid?" (paid link)":"");
+    const a=el("a",cls,label+" ↗"),url=new URL(o.destination);
     if(url.protocol!=="https:"||url.username||url.password)throw Error("Invalid store link");
     a.href=url.href;a.target="_blank";a.rel="noopener noreferrer sponsored";
-    a.setAttribute("aria-label","Shop "+o.merchant+" (opens in a new tab)");
+    a.setAttribute("aria-label",label+" (opens in a new tab)");
     const track=()=>{request({action:"click",offer_id:o.id,session}).catch(()=>{});};
     a.addEventListener("click",track);
     a.addEventListener("auxclick",e=>{if(e.button===1)track();});
@@ -37,6 +38,7 @@
       card.append(el("p","text-xs font-bold uppercase tracking-wide text-indigo-600",o.category),el("h3","font-black text-xl text-slate-900",o.merchant),el("p","text-sm text-slate-600",o.title));
       if(Number.isInteger(o.price_cents))card.append(el("p","font-bold text-slate-900","Last listed: "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(o.price_cents/100)+" • confirm at store"));
       card.append(el("p","text-xs text-slate-500",o.compensation==="affiliate"?"Paid link — Bundir may earn commission.":o.compensation==="cpc"?"Sponsored referral — Bundir may earn from eligible clicks.":"Direct store link • no paid partnership configured."));
+      if(o.merchant_id==="amazon")card.append(el("p","text-xs text-slate-600","No Bundir rewards, cashback or bundle discounts apply to Amazon links or purchases."));
       card.append(storeLink(o,"mt-auto block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl py-3 px-4"));
       const b=el("button","border border-indigo-200 text-indigo-700 hover:bg-indigo-50 font-semibold rounded-xl py-2 px-4",saved.has(o.id)?"Remove from shopping list":"Add to shopping list");
       b.type="button";b.setAttribute("aria-pressed",String(saved.has(o.id)));
@@ -44,7 +46,8 @@
       card.append(b);$("live-offers").append(card);
       if(saved.has(o.id)){
         const row=el("li","flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-3");
-        row.append(el("span","font-semibold text-slate-800",o.merchant+" — "+o.title),storeLink(o,"text-sm font-bold text-indigo-700 underline"));
+        row.append(el("span","font-semibold text-slate-800",o.merchant+" — "+o.title),storeLink(o,"text-sm font-bold text-indigo-700 underline")); 
+        if(o.merchant_id==="amazon")row.append(el("p","w-full text-xs text-slate-600","Amazon links and purchases are excluded from Bundir rewards and bundle discounts."));
         $("live-shopping-list").append(row);
       }
     }
