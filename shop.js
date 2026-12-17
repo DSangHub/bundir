@@ -6,12 +6,22 @@
   const headers={apikey:publicKey,Authorization:"Bearer "+publicKey,"Content-Type":"application/json"};
   const $=id=>document.getElementById(id);
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
-  let offers=[], saved=new Set(), session=crypto.randomUUID();
+  let offers=[], saved=new Map(), query="", session=crypto.randomUUID();
+  const listKey="bundir-shop-list-v2";
+  const cleanQuery=value=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,150):"";
+  const entryKey=(id,q)=>JSON.stringify([id,q]);
   try{
     session=sessionStorage.getItem("bundir-referral-session")||session;
     sessionStorage.setItem("bundir-referral-session",session);
-    const ids=JSON.parse(localStorage.getItem("bundir-shop-list")||"[]");
-    if(Array.isArray(ids))saved=new Set(ids.filter(v=>typeof v==="string").slice(0,200));
+    const entries=JSON.parse(localStorage.getItem(listKey)||"null");
+    if(Array.isArray(entries)){
+      for(const v of entries.slice(0,200)){
+        if(v&&typeof v.id==="string"){const q=cleanQuery(v.query);saved.set(entryKey(v.id,q),{id:v.id,query:q});}
+      }
+    }else{
+      const ids=JSON.parse(localStorage.getItem("bundir-shop-list")||"[]");
+      if(Array.isArray(ids))for(const id of ids.filter(v=>typeof v==="string").slice(0,200))saved.set(entryKey(id,""),{id,query:""});
+    }
   }catch{}
   async function request(body){
     const res=await fetch(endpoint,{headers,cache:"no-store",...(body?{method:"POST",body:JSON.stringify(body),keepalive:true}:{method:"GET"})});
@@ -19,13 +29,35 @@
     if(!res.ok)throw Error(data.error||"Service temporarily unavailable. Please retry.");
     return data;
   }
-  function persist(){try{localStorage.setItem("bundir-shop-list",JSON.stringify([...saved]));}catch{}}
-  function storeLink(o,cls){
-    const paid=o.compensation==="affiliate", label="Shop "+o.merchant+(paid?" (paid link)":"");
-    const a=el("a",cls,label+" ↗"),url=new URL(o.destination);
-    if(url.protocol!=="https:"||url.username||url.password)throw Error("Invalid store link");
-    a.href=url.href;a.target="_blank";a.rel="noopener noreferrer sponsored";
-    a.setAttribute("aria-label",label+" (opens in a new tab)");
+  function persist(){try{localStorage.setItem(listKey,JSON.stringify([...saved.values()]));}catch{}}
+  // Search only known store-home links. Product-specific and third-party
+  // paid destinations stay exactly as configured by the catalog.
+  const searchStores={
+    amazon:{host:"amazon.com",path:"/s",param:"k"},
+    ebay:{host:"ebay.com",path:"/sch/i.html",param:"_nkw"},
+    target:{host:"target.com",path:"/s",param:"searchTerm"},
+    walmart:{host:"walmart.com",path:"/search",param:"q"}
+  };
+  function destination(o,q){
+    const url=new URL(o.destination);
+    if(url.protocol!=="https:"||url.username||url.password||url.port)throw Error("Invalid store link");
+    const config=searchStores[o.merchant_id];
+    const home=url.pathname==="/" && config && [config.host,"www."+config.host].includes(url.hostname);
+    const permitted=o.compensation==="none"||(o.merchant_id==="amazon"&&o.compensation==="affiliate"&&url.searchParams.has("tag"));
+    const searching=Boolean(q&&home&&permitted);
+    if(searching){
+      url.pathname=config.path;
+      url.searchParams.set(config.param,q);
+      url.hash="";
+    }
+    return {url,searching};
+  }
+  function storeLink(o,cls,q=""){
+    const {url,searching}=destination(o,q);
+    const label=(searching?"Find at ":"Shop ")+o.merchant+(o.compensation==="affiliate"?" (paid link)":o.compensation==="cpc"?" (sponsored)":"");
+    const a=el("a",cls,label+" ↗");
+    a.href=url.href;a.target="_blank";a.rel="noopener noreferrer"+(o.compensation!=="none"?" sponsored":"");
+    a.setAttribute("aria-label",label+(searching?" for "+q:"")+" (opens in a new tab)");
     const track=()=>{request({action:"click",offer_id:o.id,session}).catch(()=>{});};
     a.addEventListener("click",track);
     a.addEventListener("auxclick",e=>{if(e.button===1)track();});
@@ -33,27 +65,48 @@
   }
   function render(){
     $("live-offers").replaceChildren();$("live-shopping-list").replaceChildren();
+    let visible=0;
     for(const o of offers){
+      const {searching}=destination(o,query);
+      const matching= !query || searching || query.toLowerCase().split(" ").every(word=>(o.title+" "+o.category+" "+o.merchant).toLowerCase().includes(word));
+      if(!matching)continue;
+      visible++;
       const card=el("article","rounded-2xl border border-slate-200 bg-white p-5 flex flex-col gap-3 shadow-sm");
-      card.append(el("p","text-xs font-bold uppercase tracking-wide text-indigo-600",o.category),el("h3","font-black text-xl text-slate-900",o.merchant),el("p","text-sm text-slate-600",o.title));
-      if(Number.isInteger(o.price_cents))card.append(el("p","font-bold text-slate-900","Last listed: "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(o.price_cents/100)+" • confirm at store"));
+      card.append(el("p","text-xs font-bold uppercase tracking-wide text-indigo-600",o.category),el("h3","font-black text-xl text-slate-900",o.merchant),el("p","text-sm text-slate-600",searching?"Search for: "+query:o.title));
+      if(!searching&&Number.isInteger(o.price_cents))card.append(el("p","font-bold text-slate-900","Last listed: "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(o.price_cents/100)+" • confirm at store"));
       card.append(el("p","text-xs text-slate-500",o.compensation==="affiliate"?"Paid link — Bundir may earn commission.":o.compensation==="cpc"?"Sponsored referral — Bundir may earn from eligible clicks.":"Direct store link • no paid partnership configured."));
       if(o.merchant_id==="amazon")card.append(el("p","text-xs text-slate-600","No Bundir rewards, cashback or bundle discounts apply to Amazon links or purchases."));
-      card.append(storeLink(o,"mt-auto block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl py-3 px-4"));
-      const b=el("button","border border-indigo-200 text-indigo-700 hover:bg-indigo-50 font-semibold rounded-xl py-2 px-4",saved.has(o.id)?"Remove from shopping list":"Add to shopping list");
-      b.type="button";b.setAttribute("aria-pressed",String(saved.has(o.id)));
-      b.addEventListener("click",()=>{saved.has(o.id)?saved.delete(o.id):saved.add(o.id);persist();render();});
+      card.append(storeLink(o,"mt-auto block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl py-3 px-4",query));
+      const item=searching?query:"",key=entryKey(o.id,item);
+      const b=el("button","border border-indigo-200 text-indigo-700 hover:bg-indigo-50 font-semibold rounded-xl py-2 px-4",saved.has(key)?"Remove from shopping list":item?"Save item to shopping list":"Add to shopping list");
+      b.type="button";b.setAttribute("aria-pressed",String(saved.has(key)));
+      b.addEventListener("click",()=>{if(saved.has(key))saved.delete(key);else if(saved.size<200)saved.set(key,{id:o.id,query:item});else {alert("Your shopping list is full. Remove an item first.");return;}persist();render();});
       card.append(b);$("live-offers").append(card);
-      if(saved.has(o.id)){
-        const row=el("li","flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-3");
-        row.append(el("span","font-semibold text-slate-800",o.merchant+" — "+o.title),storeLink(o,"text-sm font-bold text-indigo-700 underline")); 
-        if(o.merchant_id==="amazon")row.append(el("p","w-full text-xs text-slate-600","Amazon links and purchases are excluded from Bundir rewards and bundle discounts."));
-        $("live-shopping-list").append(row);
-      }
     }
-    const n=offers.filter(o=>saved.has(o.id)).length;$("live-list-count").textContent=String(n);
-    if(!n)$("live-shopping-list").append(el("li","text-sm text-slate-500","Add retailers above, then visit each store from your list."));
+    const status=$("shop-query-status");
+    status.hidden=!query;
+    status.textContent=query?(visible?"Looking for: "+query+" — choose a retailer below.":"No matching retailer links available. Try another search or refresh stores."):"";
+    for(const [key,entry] of saved){
+      const o=offers.find(o=>o.id===entry.id);
+      if(!o)continue;
+      const row=el("li","flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-3");
+      row.append(el("span","font-semibold text-slate-800",o.merchant+" — "+(entry.query||o.title)),storeLink(o,"text-sm font-bold text-indigo-700 underline",entry.query));
+      const remove=el("button","text-sm font-semibold text-slate-600 hover:text-indigo-700","Remove");
+      remove.type="button";remove.setAttribute("aria-label","Remove "+(entry.query||o.title)+" from "+o.merchant);
+      remove.addEventListener("click",()=>{saved.delete(key);persist();render();});
+      row.append(remove);
+      if(o.merchant_id==="amazon")row.append(el("p","w-full text-xs text-slate-600","Amazon links and purchases are excluded from Bundir rewards and bundle discounts."));
+      $("live-shopping-list").append(row);
+    }
+    const n=[...saved.values()].filter(entry=>offers.some(o=>o.id===entry.id)).length;
+    $("live-list-count").textContent=String(n);
+    if(!n)$("live-shopping-list").append(el("li","text-sm text-slate-500","Save an item or retailer above, then visit each store from your list."));
   }
+  const input=$("shop-query");
+  const updateQuery=()=>{query=cleanQuery(input.value);render();};
+  input.addEventListener("input",updateQuery);
+  $("shop-search").addEventListener("submit",e=>{e.preventDefault();updateQuery();});
+  $("shop-clear-query").addEventListener("click",()=>{input.value="";updateQuery();input.focus();});
   async function load(){
     $("shop-status").textContent="Loading live retailer catalog…";
     try{
